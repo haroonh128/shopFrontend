@@ -3,7 +3,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Formik, Form, Field, FieldArray, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { InputText } from "primereact/inputtext";
-import { InputTextarea } from "primereact/inputtextarea";
 import { Dropdown } from "primereact/dropdown";
 import { Button } from "primereact/button";
 import { InputSwitch } from "primereact/inputswitch";
@@ -23,8 +22,8 @@ import {
 } from "../services/clinic.service";
 import { calculateBmi, formatCurrency, genderLabel } from "../utils/clinic.utils";
 import ConsultationPrintView from "../components/ConsultationPrintView";
+import DictatedInput from "../components/DictatedInput";
 import PrescriptionPrintView from "../components/PrescriptionPrintView";
-import RecordTextUpload from "../components/RecordTextUpload";
 
 const validationSchema = Yup.object({
   doctorId: Yup.string().required("Doctor is required"),
@@ -249,8 +248,6 @@ export default function ConsultationFormPage() {
                 </div>
               </div>
 
-              {isNew && <RecordTextUpload />}
-
               <section className="mb-5">
                 <h2 className="text-lg font-semibold mb-2">Doctor & Fee</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -352,10 +349,7 @@ export default function ConsultationFormPage() {
                 ["advice", "Advice / Instructions"],
               ].map(([name, label]) => (
                 <section className="mb-4" key={name}>
-                  <label className="form-input-label">{label}</label>
-                  <Field name={name}>
-                    {({ field }: any) => <InputTextarea {...field} rows={3} className="form-input w-full" />}
-                  </Field>
+                  <DictatedInput name={name} label={label} rows={3} />
                 </section>
               ))}
 
@@ -366,14 +360,11 @@ export default function ConsultationFormPage() {
                     <div className="space-y-2">
                       {(values.diagnoses || []).map((_, index) => (
                         <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-2 items-end">
-                          <Field name={`diagnoses.${index}.diagnosisName`}>
-                            {({ field }: any) => (
-                              <div className="md:col-span-2">
-                                <label className="form-input-label">Diagnosis</label>
-                                <InputText {...field} className="form-input w-full" />
-                              </div>
-                            )}
-                          </Field>
+                          <DictatedInput
+                            name={`diagnoses.${index}.diagnosisName`}
+                            label="Diagnosis"
+                            className="md:col-span-2"
+                          />
                           <div className="flex items-center gap-2 pb-2">
                             <InputSwitch
                               checked={!!values.diagnoses?.[index]?.isPrimary}
@@ -405,22 +396,8 @@ export default function ConsultationFormPage() {
                       )}
                       {(values.tests || []).map((_, index) => (
                         <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-2 items-end">
-                          <Field name={`tests.${index}.testName`}>
-                            {({ field }: any) => (
-                              <div>
-                                <label className="form-input-label">Test</label>
-                                <InputText {...field} className="form-input w-full" list="clinic-test-suggestions" />
-                              </div>
-                            )}
-                          </Field>
-                          <Field name={`tests.${index}.notes`}>
-                            {({ field }: any) => (
-                              <div>
-                                <label className="form-input-label">Notes</label>
-                                <InputText {...field} className="form-input w-full" />
-                              </div>
-                            )}
-                          </Field>
+                          <DictatedInput name={`tests.${index}.testName`} label="Test" list="clinic-test-suggestions" />
+                          <DictatedInput name={`tests.${index}.notes`} label="Notes" />
                           <button
                             type="button"
                             className="pi pi-trash icon-action icon-action-danger"
@@ -457,54 +434,12 @@ export default function ConsultationFormPage() {
                       )}
                       {(values.prescription?.items || []).map((_, index) => (
                         <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-2 border p-3 rounded">
-                          <Field name={`prescription.items.${index}.medicationName`}>
-                            {({ field }: any) => (
-                              <div>
-                                <label className="form-input-label">Medication</label>
-                                <InputText {...field} className="form-input w-full" />
-                              </div>
-                            )}
-                          </Field>
-                          <Field name={`prescription.items.${index}.strength`}>
-                            {({ field }: any) => (
-                              <div>
-                                <label className="form-input-label">Strength</label>
-                                <InputText {...field} className="form-input w-full" />
-                              </div>
-                            )}
-                          </Field>
-                          <Field name={`prescription.items.${index}.dosage`}>
-                            {({ field }: any) => (
-                              <div>
-                                <label className="form-input-label">Dosage</label>
-                                <InputText {...field} className="form-input w-full" />
-                              </div>
-                            )}
-                          </Field>
-                          <Field name={`prescription.items.${index}.frequency`}>
-                            {({ field }: any) => (
-                              <div>
-                                <label className="form-input-label">Frequency</label>
-                                <InputText {...field} className="form-input w-full" />
-                              </div>
-                            )}
-                          </Field>
-                          <Field name={`prescription.items.${index}.duration`}>
-                            {({ field }: any) => (
-                              <div>
-                                <label className="form-input-label">Duration</label>
-                                <InputText {...field} className="form-input w-full" />
-                              </div>
-                            )}
-                          </Field>
-                          <Field name={`prescription.items.${index}.instructions`}>
-                            {({ field }: any) => (
-                              <div>
-                                <label className="form-input-label">Instructions</label>
-                                <InputText {...field} className="form-input w-full" />
-                              </div>
-                            )}
-                          </Field>
+                          <DictatedInput name={`prescription.items.${index}.medicationName`} label="Medication" />
+                          <DictatedInput name={`prescription.items.${index}.strength`} label="Strength" />
+                          <DictatedInput name={`prescription.items.${index}.dosage`} label="Dosage" />
+                          <DictatedInput name={`prescription.items.${index}.frequency`} label="Frequency" />
+                          <DictatedInput name={`prescription.items.${index}.duration`} label="Duration" />
+                          <DictatedInput name={`prescription.items.${index}.instructions`} label="Instructions" />
                           <div className="md:col-span-3">
                             <button type="button" className="pi pi-trash icon-action icon-action-danger" title="Remove" onClick={() => remove(index)} />
                           </div>
@@ -563,15 +498,13 @@ export default function ConsultationFormPage() {
                           </div>
                         )}
                       </Field>
-                      <Field name="followUpNotes">
-                        {({ field }: any) => (
-                          <div className="md:col-span-3">
-                            <label className="form-input-label">Follow-up reason <span className="text-red-500">*</span></label>
-                            <InputTextarea {...field} rows={2} className="form-input w-full" />
-                            <ErrorMessage name="followUpNotes" component="div" className="text-red-500 text-sm" />
-                          </div>
-                        )}
-                      </Field>
+                      <DictatedInput
+                        name="followUpNotes"
+                        label="Follow-up reason"
+                        rows={2}
+                        required
+                        className="md:col-span-3"
+                      />
                     </>
                   )}
                 </div>
