@@ -6,12 +6,6 @@ export const createCost = (data: any) =>
 export const getCosts = () =>
     http.get<any>("/Cost");
 
-export const getCostById = (id: string) =>
-    http.get<any>(`/Cost/${id}`);
-
-export const getCostsByClientId = (clientId: string) =>
-    http.get<any>(`/Cost/client/${clientId}`);
-
 export const updateCost = (id: string, data: any) =>
     http.put<any, any>(`/Cost/${id}`, data);
 

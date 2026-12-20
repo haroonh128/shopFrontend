@@ -1,1 +1,1 @@
-export {login, refresh, logout, forgotPassword, resetPassword} from './auth.api';
+export {login, forgotPassword, resetPassword} from './auth.api';

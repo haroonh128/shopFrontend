@@ -38,9 +38,6 @@ export const getAdminUsers = (search?: string) => {
   return http.get<AdminUser[]>(`/AdminUser${qs}`);
 };
 
-export const getAdminUserById = (id: string) =>
-  http.get<AdminUser>(`/AdminUser/${id}`);
-
 export const createAdminUser = (data: AdminCreateUserPayload) =>
   http.post<AdminUser, AdminCreateUserPayload>("/AdminUser", data);
 

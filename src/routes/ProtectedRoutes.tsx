@@ -9,8 +9,10 @@ import Measurements from "../tailor/pages/measurements";
 import Costs from "../tailor/pages/costs";
 import PatientsPage from "../clinic/pages/PatientsPage";
 import FollowUpsPage from "../clinic/pages/FollowUpsPage";
+import PatientUpdatesPage from "../clinic/pages/PatientUpdatesPage";
 import PatientProfilePage from "../clinic/pages/PatientProfilePage";
 import ConsultationFormPage from "../clinic/pages/ConsultationFormPage";
+import ConsultationViewPage from "../clinic/pages/ConsultationViewPage";
 import DoctorsPage from "../clinic/pages/DoctorsPage";
 import PracticePage from "../clinic/pages/PracticePage";
 import AdminUsersPage from "../admin/pages/AdminUsersPage";
@@ -87,6 +89,16 @@ export default function ProtectedRoutes() {
         }
       />
       <Route
+        path="/clinic/updates"
+        element={
+          <RequireAuth>
+            <MainLayout>
+              <PatientUpdatesPage />
+            </MainLayout>
+          </RequireAuth>
+        }
+      />
+      <Route
         path="/clinic/patients/:id"
         element={
           <RequireAuth>
@@ -108,6 +120,16 @@ export default function ProtectedRoutes() {
       />
       <Route
         path="/clinic/consultations/:id"
+        element={
+          <RequireAuth>
+            <MainLayout>
+              <ConsultationViewPage />
+            </MainLayout>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/clinic/consultations/:id/edit"
         element={
           <RequireAuth>
             <MainLayout>

@@ -22,6 +22,7 @@ export const MODULES: ModuleEntry[] = [
     pills: [
       { id: "patients", label: "Patients", to: "/clinic/patients", icon: "pi pi-users" },
       { id: "follow-ups", label: "Follow-ups", to: "/clinic/follow-ups", icon: "pi pi-calendar" },
+      { id: "updates", label: "Updates", to: "/clinic/updates", icon: "pi pi-whatsapp" },
       { id: "doctors", label: "Doctors", to: "/clinic/doctors", icon: "pi pi-user" },
       { id: "practice", label: "Practice", to: "/clinic/practice", icon: "pi pi-building" },
     ],
@@ -121,9 +122,15 @@ export const findModuleById = (moduleId: string | null | undefined) =>
   MODULES.find((m) => m.id === moduleId);
 
 /** Match module whose navigable route is a prefix of the current path. */
-export const findModuleByPath = (pathname: string) =>
-  MODULES.find((m) =>
+export const findModuleByPath = (pathname: string) => {
+  const byPill = MODULES.find((m) =>
     getModuleNavItems(m).some(
       (pill) => pathname === pill.to || pathname.startsWith(`${pill.to}/`)
     )
   );
+  if (byPill) return byPill;
+  if (pathname === "/clinic" || pathname.startsWith("/clinic/")) {
+    return MODULES.find((m) => m.title === "Clinic");
+  }
+  return undefined;
+};

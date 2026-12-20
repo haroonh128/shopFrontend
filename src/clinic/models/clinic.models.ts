@@ -147,6 +147,21 @@ export interface FollowUpList {
   items: FollowUpListItem[];
 }
 
+export interface ActivePatientListItem {
+  patientId: string;
+  patientName: string;
+  patientMRNumber: string;
+  contactNumber: string;
+  lastVisitDate?: string | null;
+}
+
+export interface ActivePatientList {
+  doctorLinked: boolean;
+  doctorName?: string | null;
+  notice?: string | null;
+  items: ActivePatientListItem[];
+}
+
 export interface ConsultationListItem {
   id: string;
   patientId: string;

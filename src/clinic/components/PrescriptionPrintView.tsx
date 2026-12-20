@@ -1,5 +1,5 @@
 import type { ConsultationDetails, Patient } from "../models/clinic.models";
-import { formatCurrency, genderLabel } from "../utils/clinic.utils";
+import { formatClinicDate, formatCurrency, genderLabel } from "../utils/clinic.utils";
 import MedicalDocumentHeader from "./MedicalDocumentHeader";
 
 type Props = {
@@ -8,6 +8,8 @@ type Props = {
 };
 
 export default function PrescriptionPrintView({ consultation, patient }: Props) {
+  const allergies = patient?.allergies?.trim();
+
   return (
     <div className="print-document bg-white text-black p-8 max-w-[210mm] mx-auto">
       <MedicalDocumentHeader practice={consultation.practice} doctor={consultation.doctor} />
@@ -16,8 +18,12 @@ export default function PrescriptionPrintView({ consultation, patient }: Props) 
         <div><strong>Patient:</strong> {consultation.patientName || patient?.fullName}</div>
         <div><strong>MR Number:</strong> {consultation.patientMRNumber || patient?.mrNumber}</div>
         <div><strong>Age / Gender:</strong> {patient?.age ?? "—"} / {genderLabel(patient?.gender)}</div>
-        <div><strong>Date:</strong> {new Date(consultation.visitDate).toLocaleDateString()}</div>
+        <div><strong>Date:</strong> {formatClinicDate(consultation.visitDate)}</div>
         <div className="col-span-2"><strong>Consultation Fee:</strong> {formatCurrency(consultation.consultationFee)}</div>
+      </div>
+
+      <div className="mb-4 border border-black p-2 text-sm">
+        <strong>Allergies:</strong> {allergies || "No known allergies"}
       </div>
 
       {(consultation.diagnoses?.length ?? 0) > 0 && (
@@ -34,7 +40,7 @@ export default function PrescriptionPrintView({ consultation, patient }: Props) 
         ) : (
           <ol className="list-decimal pl-5">
             {consultation.prescription!.items.map((item, i) => (
-              <li key={i} className="mb-2">
+              <li key={item.id || `${item.medicationName}-${i}`} className="mb-2">
                 <div className="font-semibold">
                   {item.medicationName}
                   {item.strength ? ` ${item.strength}` : ""}
@@ -61,7 +67,7 @@ export default function PrescriptionPrintView({ consultation, patient }: Props) 
         <section className="mb-3 text-sm">
           <h3 className="font-bold uppercase mb-1">Follow-up</h3>
           <div>
-            {consultation.followUpDate ? new Date(consultation.followUpDate).toLocaleDateString() : "Required"}
+            {consultation.followUpDate ? formatClinicDate(consultation.followUpDate) : "Required"}
             {consultation.followUpNotes ? ` — ${consultation.followUpNotes}` : ""}
           </div>
         </section>
