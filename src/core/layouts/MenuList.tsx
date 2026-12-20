@@ -25,11 +25,13 @@ export default function MenuList() {
   const pathModule = findModuleByPath(pathname);
   const isAdmin = isAdminFromAuth(user);
 
-  // Prefer the selected module; fall back to path when selection is missing/stale.
+  // The current route wins so the sidebar always matches the open page.
   const activeModule =
-    selectedModule && getModuleNavItems(selectedModule).length > 0
-      ? selectedModule
-      : pathModule ?? selectedModule;
+    pathModule && getModuleNavItems(pathModule).length > 0
+      ? pathModule
+      : selectedModule && getModuleNavItems(selectedModule).length > 0
+        ? selectedModule
+        : pathModule ?? selectedModule;
 
   const navItems = getModuleNavItems(activeModule).filter((item) => {
     if (activeModule?.id === ADMIN_MODULE_ID) return isAdmin;
@@ -37,7 +39,7 @@ export default function MenuList() {
   });
 
   useEffect(() => {
-    if (!selectedId && pathModule) {
+    if (pathModule && pathModule.id !== selectedId) {
       setSelectedModuleId(pathModule.id);
     }
   }, [selectedId, pathModule]);

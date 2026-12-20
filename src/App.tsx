@@ -1,5 +1,4 @@
 import { HashRouter } from 'react-router-dom';
-import './App.css';
 import { AuthProvider } from './auth/context/AuthContext';
 import { ThemeProvider } from './core/theme';
 import AppRoutes from './routes/AppRoutes';

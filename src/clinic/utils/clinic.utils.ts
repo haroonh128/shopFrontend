@@ -1,8 +1,54 @@
+import type { ConsultationDetails } from "../models/clinic.models";
+
 export const formatCurrency = (value?: number | null) => {
   const amount = Number(value ?? 0);
   if (!Number.isFinite(amount)) return "Rs. 0.00";
   return `Rs. ${amount.toFixed(2)}`;
 };
+
+const CLINIC_DATE: Intl.DateTimeFormatOptions = {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+};
+
+export const formatClinicDate = (value?: string | null) => {
+  if (!value) return "—";
+  const dateOnly = value.slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateOnly) && value.length <= 10) {
+    const [year, month, day] = dateOnly.split("-").map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString("en-GB", CLINIC_DATE);
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("en-GB", CLINIC_DATE);
+};
+
+export const formatClinicDateTime = (value?: string | null) => {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return `${formatClinicDate(value)}, ${date.toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+  })}`;
+};
+
+export const formatMeasure = (value?: number | null, unit?: string) => {
+  if (value == null || Number.isNaN(Number(value))) return "—";
+  return unit ? `${value} ${unit}` : String(value);
+};
+
+export const isNotFoundError = (error: unknown) =>
+  error instanceof Error && /not found/i.test(error.message);
+
+export const requestErrorMessage = (error: unknown, fallback: string) =>
+  error instanceof Error && error.message.trim() ? error.message : fallback;
+
+export const incompletePrescription = (consultation: ConsultationDetails) =>
+  (consultation.prescription?.items || []).some(
+    (item) => item.medicationName?.trim() && (!item.dosage?.trim() || !item.frequency?.trim())
+  );
 
 export const calculateBmi = (heightCm?: number | null, weightKg?: number | null) => {
   const h = Number(heightCm);
